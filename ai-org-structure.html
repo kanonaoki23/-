@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI提案推進体制 — 組織図とフェーズ別の関与・主導ロール(最適版)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho+B1:wght@600;800&family=Zen+Kaku+Gothic+New:wght@400;500;700&family=IBM+Plex+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#F1F3F6; --panel:#FAFBFC; --ink:#16202E; --ink-soft:#4A5566;
+    --line:#C9D0DA; --line-soft:#DEE3EA;
+    --p1:#1F4436;  /* presales: deep green */
+    --p2:#3D3580;  /* consult: purple */
+    --p3:#2E5FA3;  /* architect: blue */
+    --p4:#565B63;  /* delivery: gray */
+    --h1:#D97C2B;  /* 即戦力(社内) orange */
+    --h2:#E3A93D;  /* 育成(社内) amber */
+    --h3:#B3392F;  /* 外部委託 red */
+    --h4:#1B2A4A;  /* 即戦力(外部) navy */
+    --mono:'IBM Plex Mono',ui-monospace,monospace;
+    --serif:'Shippori Mincho B1','Hiragino Mincho ProN',serif;
+    --sans:'Zen Kaku Gothic New','Hiragino Kaku Gothic ProN',sans-serif;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{
+    background:var(--paper);color:var(--ink);font-family:var(--sans);
+    line-height:1.7;font-size:14px;
+    background-image:linear-gradient(var(--line-soft) 1px,transparent 1px),linear-gradient(90deg,var(--line-soft) 1px,transparent 1px);
+    background-size:56px 56px;
+  }
+  .wrap{max-width:1180px;margin:0 auto;padding:0 20px}
+
+  header{border-bottom:3px solid var(--ink);background:var(--panel);padding:40px 0 26px}
+  .doc-meta{font-family:var(--mono);font-size:10.5px;letter-spacing:.14em;color:var(--ink-soft);display:flex;flex-wrap:wrap;gap:6px 24px;margin-bottom:14px;text-transform:uppercase}
+  h1{font-family:var(--serif);font-weight:800;font-size:clamp(22px,3.6vw,34px);line-height:1.4}
+  h1 .en{display:block;font-family:var(--mono);font-weight:600;font-size:clamp(11px,1.6vw,13px);letter-spacing:.24em;color:var(--p2);margin-bottom:8px}
+  .lede{margin-top:10px;max-width:60em;color:var(--ink-soft);font-size:13px}
+  .lede b{color:var(--ink)}
+
+  .cap{font-family:var(--mono);font-size:10.5px;letter-spacing:.16em;color:var(--ink-soft);margin:34px 0 10px}
+
+  /* ===== legend (talent types) ===== */
+  .legend{display:flex;flex-wrap:wrap;gap:10px 22px;border:1px solid var(--line);background:#fff;padding:10px 16px;align-items:center}
+  .legend .t{font-family:var(--mono);font-size:10px;letter-spacing:.14em;color:var(--ink-soft);margin-right:4px}
+  .lg{display:flex;align-items:center;gap:7px;font-size:12px}
+  .lg b{font-weight:700}
+  .lg small{color:var(--ink-soft);font-size:10.5px}
+  .pi{width:20px;height:20px;flex:none}
+
+  /* ===== org chart ===== */
+  .lead-box{
+    max-width:640px;margin:0 auto;background:var(--ink);color:#fff;
+    padding:14px 22px;display:flex;gap:14px;align-items:center;
+    border:1px solid var(--ink);
+  }
+  .lead-box .pi{width:34px;height:34px}
+  .lead-box h3{font-size:16px;font-weight:700;letter-spacing:.04em}
+  .lead-box ul{list-style:none;font-size:12px;color:#D7DCE4;margin-top:2px}
+  .lead-box ul li::before{content:"・"}
+  .down{width:3px;height:22px;background:var(--ink);margin:0 auto}
+
+  .tree{position:relative;padding-top:24px;display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+  .tree::before{content:"";position:absolute;top:0;left:12.5%;right:12.5%;height:3px;background:var(--ink)}
+  .org{position:relative;background:#fff;border:1px solid var(--line);display:flex;flex-direction:column}
+  .org::before{content:"";position:absolute;top:-24px;left:50%;width:3px;height:24px;background:var(--ink);transform:translateX(-50%)}
+  .org-h{color:#fff;padding:9px 12px;text-align:center}
+  .org-h b{display:block;font-size:14.5px;letter-spacing:.02em}
+  .org-h small{display:block;font-size:10.5px;opacity:.85}
+  .o1 .org-h{background:var(--p1)} .o2 .org-h{background:var(--p2)}
+  .o3 .org-h{background:var(--p3)} .o4 .org-h{background:var(--p4)}
+  .org-mgr{display:flex;gap:8px;align-items:center;padding:9px 12px;border-bottom:1px dashed var(--line)}
+  .org-mgr .pi{width:24px;height:24px}
+  .org-mgr b{font-size:12.5px;line-height:1.45}
+  .org-mgr small{display:block;font-size:10px;color:var(--ink-soft);font-weight:500}
+  .org-mission{padding:8px 12px;border-bottom:1px dashed var(--line);flex:1}
+  .org-mission li{list-style:none;font-size:11.5px;line-height:1.65;padding-left:1em;text-indent:-1em}
+  .org-mission li::before{content:"・"}
+  .org-people{padding:8px 10px;border-bottom:1px dashed var(--line)}
+  .org-people .ttl,.org-cap .ttl{display:block;font-family:var(--mono);font-size:9px;letter-spacing:.14em;color:var(--ink-soft);margin-bottom:5px;text-align:center}
+  .pp{display:flex;justify-content:space-around}
+  .pp figure{text-align:center}
+  .pp .pi{width:22px;height:22px;margin:0 auto}
+  .pp figcaption{font-size:8.5px;color:var(--ink-soft);line-height:1.35;margin-top:2px}
+  .org-cap{padding:8px 10px 10px}
+  .chip{display:inline-block;border:1px solid var(--line);background:var(--panel);font-size:10.5px;font-weight:500;padding:1px 7px;margin:2px 2px 2px 0;border-radius:3px}
+  .chip::before{content:"✓ ";font-weight:700}
+  .o1 .chip::before{color:var(--p1)} .o2 .chip::before{color:var(--p2)}
+  .o3 .chip::before{color:var(--p3)} .o4 .chip::before{color:var(--p4)}
+
+  /* ===== phase matrix ===== */
+  .scroll{overflow-x:auto;border:1px solid var(--line);background:#fff}
+  .matrix{display:grid;grid-template-columns:180px repeat(4,1fr);min-width:900px}
+  .ph{color:#fff;font-weight:700;text-align:center;padding:10px 20px 10px 26px;font-size:13px;line-height:1.5;
+      clip-path:polygon(0 0,calc(100% - 15px) 0,100% 50%,calc(100% - 15px) 100%,0 100%,15px 50%)}
+  .ph small{display:block;font-size:10px;font-weight:500;opacity:.85}
+  .ph.first{clip-path:polygon(0 0,calc(100% - 15px) 0,100% 50%,calc(100% - 15px) 100%,0 100%)}
+  .ph.p1{background:var(--p1)} .ph.p2{background:var(--p2)} .ph.p3{background:var(--p3)} .ph.p4{background:var(--p4)}
+  .corner{background:var(--panel);border-bottom:1px solid var(--line)}
+  .rowh{display:flex;gap:8px;align-items:center;padding:12px 12px;border-top:1px solid var(--line);background:var(--panel);border-left:5px solid}
+  .rowh .pi{width:22px;height:22px;flex:none}
+  .rowh b{font-size:12.5px;line-height:1.45}
+  .rowh small{display:block;font-size:9.5px;color:var(--ink-soft);font-weight:500}
+  .r1{border-left-color:var(--p1)} .r2{border-left-color:var(--p2)}
+  .r3{border-left-color:var(--p3)} .r4{border-left-color:var(--p4)}
+  .cell{border-top:1px solid var(--line);border-left:1px solid var(--line-soft);padding:11px 12px;text-align:center}
+  .cell .lvl{display:inline-block;font-weight:700;font-size:12.5px;padding:1px 10px;border-radius:999px}
+  .cell small{display:block;font-size:10.5px;line-height:1.55;margin-top:5px;color:var(--ink-soft)}
+  .c1{--pc:var(--p1)} .c2{--pc:var(--p2)} .c3{--pc:var(--p3)} .c4{--pc:var(--p4)}
+  .i3{background:var(--pc)}
+  .i3 .lvl{background:#fff;color:var(--pc)}
+  .i3 small{color:#E8EBF1}
+  .i2{background:color-mix(in srgb,var(--pc) 20%,#fff)}
+  .i2 .lvl{background:var(--pc);color:#fff}
+  .i1{background:color-mix(in srgb,var(--pc) 8%,#fff)}
+  .i1 .lvl{border:1.5px solid var(--pc);color:var(--pc)}
+  .i0{background:repeating-linear-gradient(45deg,#F4F5F7 0 6px,#EBEDF1 6px 12px)}
+  .i0 .lvl{border:1.5px dashed var(--line);color:var(--ink-soft)}
+  .heat-legend{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center;margin-top:8px;font-size:11px;color:var(--ink-soft)}
+  .heat-legend .sw{display:inline-block;width:26px;height:13px;border:1px solid var(--line);vertical-align:-2px;margin-right:5px}
+
+  /* ===== points ===== */
+  .points{margin-top:34px;border:1px solid var(--line);background:var(--ink);color:#fff;padding:16px 20px;display:grid;grid-template-columns:auto 1fr;gap:16px;align-items:start}
+  .points .badge{font-family:var(--mono);font-size:11px;letter-spacing:.16em;border:1px solid #6B7688;padding:2px 10px;margin-top:2px;white-space:nowrap}
+  .points ul{list-style:none;display:grid;gap:6px}
+  .points li{font-size:12.5px;color:#D7DCE4;padding-left:1.5em;text-indent:-1.5em}
+  .points li::before{content:"✓ ";color:#8FD1B4;font-weight:700}
+  .points li b{color:#fff}
+
+  footer{margin-top:48px;border-top:3px solid var(--ink);padding:16px 0 40px;font-family:var(--mono);font-size:10.5px;letter-spacing:.12em;color:var(--ink-soft)}
+
+  @media (max-width:940px){
+    .tree{grid-template-columns:1fr 1fr}
+    .tree::before,.org::before,.down{display:none}
+    .lead-box{margin-bottom:14px}
+  }
+  @media (max-width:560px){
+    .tree{grid-template-columns:1fr}
+    .points{grid-template-columns:1fr}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <div class="doc-meta">
+      <span>ORGANIZATION CHART — AI PROPOSAL DELIVERY</span>
+      <span>REV. 2026-07-15</span>
+      <span>最適版</span>
+    </div>
+    <h1>
+      <span class="en">AI PROPOSAL STRUCTURE &amp; PHASE-LEAD MODEL</span>
+      AI提案推進体制の組織図と、フェーズ別の関与・主導ロール
+    </h1>
+    <p class="lede">フェーズごとに主導ロールが変化することで最適な専門性を発揮しつつ、<b>案件オーナー(AIコンサル組織)が一気通貫でリード</b>する体制を実現する。</p>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <!-- 人材凡例 -->
+  <p class="cap">LEGEND — 人材の区分(凡例)</p>
+  <div class="legend">
+    <span class="t">TALENT TYPES</span>
+    <span class="lg"><svg class="pi" viewBox="0 0 24 24"><circle cx="12" cy="7" r="4" fill="#D97C2B"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7z" fill="#D97C2B"/></svg><span><b>即戦力人材(社内)</b><br><small>社内公募・異動・兼務等</small></span></span>
+    <span class="lg"><svg class="pi" viewBox="0 0 24 24"><circle cx="12" cy="7" r="4" fill="#E3A93D"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7z" fill="#E3A93D"/></svg><span><b>育成対象者(社内)</b><br><small>リスキリング・OJT等</small></span></span>
+    <span class="lg"><svg class="pi" viewBox="0 0 24 24"><circle cx="12" cy="7" r="4" fill="#B3392F"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7z" fill="#B3392F"/></svg><span><b>外部委託人材</b><br><small>外部委託・業務委託・転職等</small></span></span>
+    <span class="lg"><svg class="pi" viewBox="0 0 24 24"><circle cx="12" cy="7" r="4" fill="#1B2A4A"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7z" fill="#1B2A4A"/></svg><span><b>即戦力人材(外部)</b><br><small>外部採用(プロパー配下)</small></span></span>
+  </div>
+
+  <!-- 組織図 -->
+  <p class="cap">FIG.1 — 組織図:リードの下に4つの専門組織</p>
+  <div class="lead-box">
+    <svg class="pi" viewBox="0 0 24 24"><circle cx="12" cy="7" r="4" fill="#fff"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7z" fill="#fff"/></svg>
+    <div>
+      <h3>AI提案推進責任者(リード)</h3>
+      <ul>
+        <li>全体戦略・方針策定、KPI管理・予算管理</li>
+        <li>リソース最適配分、組織横断連携の推進</li>
+      </ul>
+    </div>
+  </div>
+  <div class="down"></div>
+
+  <div class="tree">
+
+    <div class="org o1">
+      <div class="org-h"><b>① AIプリセールス組織</b><small>プリセールスSEチーム</small></div>
+      <div class="org-mgr">
+        <svg class="pi" viewBox="0 0 24 24"><circle cx="12" cy="7" r="4" fill="#1F4436"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7z" fill="#1F4436"/></svg>
+        <b>AIプリセールスエンジニア<br>マネージャー</b>
+      </div>
+      <ul class="org-mission">
+        <li>市場・顧客ニーズ探索</li>
+        <li>技術/業務ヒアリングと課題の仮説立案</li>
+        <li>価値仮説・初期提案</li>
+        <li>提案戦略の検討・案件パイプライン管理</li>
+      </ul>
+      <div class="org-people">
+        <span class="ttl">主な人材構成(イメージ)</span>
+        <div class="pp">
+          <figure><svg class="pi" viewBox="0 0 24 24"><circle cx="12" cy="7" r="4" fill="#D97C2B"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7z" fill="#D97C2B"/></svg><figcaption>即戦力人材<br>(社内)</figcaption></figure>
+          <figure><svg class="pi" viewBox="0 0 24 24"><circle cx="12" cy="7" r="4" fill="#E3A93D"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7z" fill="#E3A93D"/></svg><figcaption>育成対象者<br>(社内)</figcaption></figure>
+          <figure><svg class="pi" viewBox="0 0 24 24"><circle cx="12" cy="7" r="4" fill="#B3392F"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7z" fill="#B3392F"/></svg><figcaption>外部委託<br>人材</figcaption></figure>
+          <figure><svg class="pi" viewBox="0 0 24 24"><circle cx="12" cy="7" r="4" fill="#1B2A4A"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7z" fill="#1B2A4A"/></svg><figcaption>即戦力人材<br>(外部)</figcaption></figure>
+        </div>
+      </div>
+      <div class="org-cap">
+        <span class="ttl">求めるケイパビリティ(例)</span>
+        <span class="chip">業界・業務知識</span><span class="chip">技術知見・プロダクト知識</span><span class="chip">課題発見・仮説構築力</span><span class="chip">コミュニケーション・提案力</span><span class="chip">構想力・提案書作成力</span>
+      </div>
+    </div>
+
+    <div class="org o2">
+      <div class="org-h"><b>② AIコンサル組織</b><small>案件オーナー組織</small></div>
+      <div class="org-mgr">
+        <svg class="pi" viewBox="0 0 24 24"><circle cx="12" cy="7" r="4" fill="#3D3580"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7z" fill="#3D3580"/></svg>
+        <b>AIコンサルタント マネージャー<small>(案件オーナー)</small></b>
+      </div>
+      <ul class="org-mission">
+        <li>課題の具体化・解決構想策定</li>
+        <li>AI/データ活用構想の設計</li>
+        <li>要件定義・提案書作成・見積</li>
+        <li>顧客との合意形成・案件推進</li>
+      </ul>
+      <div class="org-people">
+        <span class="ttl">主な人材構成(イメージ)</span>
+        <div class="pp">
+          <figure><svg class="pi" viewBox="0 0 24 24"><circle cx="12" cy="7" r="4" fill="#D97C2B"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7z" fill="#D97C2B"/></svg><figcaption>即戦力人材<br>(社内)</figcaption></figure>
+          <figure><svg class="pi" viewBox="0 0 24 24"><circle cx="12" cy="7" r="4" fill="#E3A93D"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7z" fill="#E3A93D"/></svg><figcaption>育成対象者<br>(社内)</figcaption></figure>
+          <figure><svg class="pi" viewBox="0 0 24 24"><circle cx="12" cy="7" r="4" fill="#B3392F"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7z" fill="#B3392F"/></svg><figcaption>外部委託<br>人材</figcaption></figure>
+          <figure><svg class="pi" viewBox="0 0 24 24"><circle cx="12" cy="7" r="4" fill="#1B2A4A"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7z" fill="#1B2A4A"/></svg><figcaption>即戦力人材<br>(外部)</figcaption></figure>
+        </div>
+      </div>
+      <div class="org-cap">
+        <span class="ttl">求めるケイパビリティ(例)</span>
+        <span class="chip">課題構造化・コンサルティング力</span><span class="chip">AI/データ・業務知識</span><span class="chip">構想設計・要件定義力</span><span class="chip">ファシリテーション・合意形成力</span><span class="chip">ビジネス・経済性の設計力</span>
+      </div>
+    </div>
+
+    <div class="org o3">
+      <div class="org-h"><b>③ AIアーキテクト組織</b><small>ソリューションアーキチーム</small></div>
+      <div class="org-mgr">
+        <svg class="pi" viewBox="0 0 24 24"><circle cx="12" cy="7" r="4" fill="#2E5FA3"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7z" fill="#2E5FA3"/></svg>
+        <b>AIアーキテクトマネージャー</b>
+      </div>
+      <ul class="org-mission">
+        <li>技術アーキテクチャ設計</li>
+        <li>AI/データ基盤・セキュリティ設計</li>
+        <li>技術選定・PoC設計・品質担保</li>
+        <li>実装チームへの技術連携</li>
+      </ul>
+      <div class="org-people">
+        <span class="ttl">主な人材構成(イメージ)</span>
+        <div class="pp">
+          <figure><svg class="pi" viewBox="0 0 24 24"><circle cx="12" cy="7" r="4" fill="#D97C2B"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7z" fill="#D97C2B"/></svg><figcaption>即戦力人材<br>(社内)</figcaption></figure>
+          <figure><svg class="pi" viewBox="0 0 24 24"><circle cx="12" cy="7" r="4" fill="#E3A93D"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7z" fill="#E3A93D"/></svg><figcaption>育成対象者<br>(社内)</figcaption></figure>
+          <figure><svg class="pi" viewBox="0 0 24 24"><circle cx="12" cy="7" r="4" fill="#B3392F"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7z" fill="#B3392F"/></svg><figcaption>外部委託<br>人材</figcaption></figure>
+          <figure><svg class="pi" viewBox="0 0 24 24"><circle cx="12" cy="7" r="4" fill="#1B2A4A"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7z" fill="#1B2A4A"/></svg><figcaption>即戦力人材<br>(外部)</figcaption></figure>
+        </div>
+      </div>
+      <div class="org-cap">
+        <span class="ttl">求めるケイパビリティ(例)</span>
+        <span class="chip">アーキテクチャ設計力</span><span class="chip">AI/クラウド・セキュリティ知識</span><span class="chip">技術検証・品質管理力</span><span class="chip">技術リード・標準化力</span>
+      </div>
+    </div>
+
+    <div class="org o4">
+      <div class="org-h"><b>④ AIデリバリー/実装組織</b><small>実装エンジニアチーム</small></div>
+      <div class="org-mgr">
+        <svg class="pi" viewBox="0 0 24 24"><circle cx="12" cy="7" r="4" fill="#565B63"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7z" fill="#565B63"/></svg>
+        <b>デリバリーマネージャー<small>(実装責任者)</small></b>
+      </div>
+      <ul class="org-mission">
+        <li>要件実装・開発・テスト</li>
+        <li>品質管理・進捗管理</li>
+        <li>リリース・運用引き渡し</li>
+        <li>保守・改善の実施</li>
+      </ul>
+      <div class="org-people">
+        <span class="ttl">主な人材構成(イメージ)</span>
+        <div class="pp">
+          <figure><svg class="pi" viewBox="0 0 24 24"><circle cx="12" cy="7" r="4" fill="#D97C2B"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7z" fill="#D97C2B"/></svg><figcaption>即戦力人材<br>(社内)</figcaption></figure>
+          <figure><svg class="pi" viewBox="0 0 24 24"><circle cx="12" cy="7" r="4" fill="#E3A93D"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7z" fill="#E3A93D"/></svg><figcaption>育成対象者<br>(社内)</figcaption></figure>
+          <figure><svg class="pi" viewBox="0 0 24 24"><circle cx="12" cy="7" r="4" fill="#B3392F"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7z" fill="#B3392F"/></svg><figcaption>外部委託<br>人材</figcaption></figure>
+          <figure><svg class="pi" viewBox="0 0 24 24"><circle cx="12" cy="7" r="4" fill="#1B2A4A"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7z" fill="#1B2A4A"/></svg><figcaption>即戦力人材<br>(外部)</figcaption></figure>
+        </div>
+      </div>
+      <div class="org-cap">
+        <span class="ttl">求めるケイパビリティ(例)</span>
+        <span class="chip">開発・実装力(AI/データ/アプリ)</span><span class="chip">データエンジニアリング力</span><span class="chip">テスト・品質保証力</span><span class="chip">プロジェクト遂行力(QCD管理)</span><span class="chip">運用設計・改善力</span>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- フェーズマトリクス -->
+  <p class="cap">FIG.2 — フェーズごとの関与領域と主導ロール(色の濃さ=関与の深さ)</p>
+  <div class="scroll">
+    <div class="matrix">
+      <div class="corner"></div>
+      <div class="ph p1 first">① 案件探索・初期接点<small>案件創出フェーズ</small></div>
+      <div class="ph p2">② 提案・構想・案件具体化<small>提案フェーズ:主担当</small></div>
+      <div class="ph p3">③ 契約後・設計<small>受注後フェーズ:伴走</small></div>
+      <div class="ph p4">④ 実装・運用<small>実装フェーズ:主担当</small></div>
+
+      <div class="rowh r1"><svg class="pi" viewBox="0 0 24 24"><circle cx="12" cy="7" r="4" fill="#1F4436"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7z" fill="#1F4436"/></svg><span><b>AIプリセールス組織</b><small>プリセールスSEチーム</small></span></div>
+      <div class="cell c1 i3"><span class="lvl">主導</span><small>案件の入口を創出し、<br>初期提案・案件創出をリード</small></div>
+      <div class="cell c2 i2"><span class="lvl">支援(参画)</span><small>提案内容の精緻化・情報提供</small></div>
+      <div class="cell c3 i1"><span class="lvl">限定的に参画</span><small>追加提案・案件拡大支援</small></div>
+      <div class="cell c4 i0"><span class="lvl">基本的に関与しない</span><small>必要に応じて追加提案等で参画</small></div>
+
+      <div class="rowh r2"><svg class="pi" viewBox="0 0 24 24"><circle cx="12" cy="7" r="4" fill="#3D3580"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7z" fill="#3D3580"/></svg><span><b>AIコンサル組織</b><small>案件オーナー組織</small></span></div>
+      <div class="cell c1 i2"><span class="lvl">支援(参画)</span><small>課題仮説の整理・価値訴求</small></div>
+      <div class="cell c2 i3"><span class="lvl">主導</span><small>提案・構想・要件定義・合意形成</small></div>
+      <div class="cell c3 i3"><span class="lvl">主導(伴走)</span><small>要件確定・設計レビュー・顧客折衝等</small></div>
+      <div class="cell c4 i2"><span class="lvl">伴走・意思決定支援</span><small>進捗確認・追加提案・改善提案</small></div>
+
+      <div class="rowh r3"><svg class="pi" viewBox="0 0 24 24"><circle cx="12" cy="7" r="4" fill="#2E5FA3"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7z" fill="#2E5FA3"/></svg><span><b>AIアーキテクト組織</b><small>ソリューションアーキチーム</small></span></div>
+      <div class="cell c1 i1"><span class="lvl">情報収集・参画</span><small>技術観点の初期インプット</small></div>
+      <div class="cell c2 i3"><span class="lvl">主導(中心)</span><small>技術アーキ設計・方式検討・見積精査</small></div>
+      <div class="cell c3 i3"><span class="lvl">主導(伴走)</span><small>詳細設計レビュー・品質・リスク管理</small></div>
+      <div class="cell c4 i1"><span class="lvl">支援(必要に応じて参画)</span><small>技術問い合わせ・アーキ変更検討</small></div>
+
+      <div class="rowh r4"><svg class="pi" viewBox="0 0 24 24"><circle cx="12" cy="7" r="4" fill="#565B63"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7z" fill="#565B63"/></svg><span><b>AIデリバリー/実装組織</b><small>実装エンジニアチーム</small></span></div>
+      <div class="cell c1 i0"><span class="lvl">関与しない</span><small>—</small></div>
+      <div class="cell c2 i1"><span class="lvl">必要に応じて参画</span><small>PoC・技術検証等</small></div>
+      <div class="cell c3 i2"><span class="lvl">参画開始(設計〜構築)</span><small>設計に基づく開発・構築を担当</small></div>
+      <div class="cell c4 i3"><span class="lvl">主導(中心)</span><small>開発・テスト・運用を担当</small></div>
+    </div>
+  </div>
+  <div class="heat-legend">
+    <span><span class="sw" style="background:var(--p2)"></span>主導(濃色)</span>
+    <span><span class="sw" style="background:color-mix(in srgb,var(--p2) 20%,#fff)"></span>支援・伴走</span>
+    <span><span class="sw" style="background:color-mix(in srgb,var(--p2) 8%,#fff)"></span>限定的・必要に応じて</span>
+    <span><span class="sw" style="background:repeating-linear-gradient(45deg,#F4F5F7 0 6px,#EBEDF1 6px 12px)"></span>関与しない</span>
+    <span style="margin-left:auto">※ 色相は各フェーズの色に対応</span>
+  </div>
+
+  <!-- ポイント -->
+  <div class="points">
+    <span class="badge">POINT</span>
+    <ul>
+      <li>フェーズごとに主導ロールが変化することで、最適な専門性を発揮しつつ、<b>案件オーナー(AIコンサル組織)が一気通貫でリード</b></li>
+      <li>各組織は専門性を最大化し、連携することで<b>提案力・受注率・顧客満足度・プロジェクト成功率を最大化</b></li>
+    </ul>
+  </div>
+
+  <footer class="wrap" style="padding-left:0;padding-right:0">
+    AI PROPOSAL DELIVERY STRUCTURE(最適版)/ VISUAL REDESIGN 2026-07-15 / 原資料の内容を保持した図解再構成版
+  </footer>
+
+</main>
+</body>
+</html>
